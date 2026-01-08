@@ -1,0 +1,31 @@
+#include <unistd.h>
+int ft_strlen(char *str)
+{
+    int i = 0;
+    while(str[i])
+        i++;
+    return i;
+}
+int main(int ac, char *av[])
+{
+    if(ac != 3)
+    {
+        write(1,"\n",1);
+        return 0;
+    }
+    int i = 0;
+    int j = 0;
+    while(av[1][i] && av[2][j])
+    {
+        if(av[1][i] == av[2][j])
+            i++;
+        j++;
+    }
+    int k = ft_strlen(av[1]);
+    if(k == i)
+        write(1,"1",1);
+    else
+        write(1,"0",1);
+    write(1,"\n",1);
+    return 0;
+}
